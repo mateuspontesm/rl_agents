@@ -600,6 +600,5 @@ Temporary Items
 
 # patch files:
 *.patch
-# Outputs of the comparison notebooks:
-jupyter_notebooks/results/
-jupyter_notebooks/dreamer/results/
+# Outputs of the comparison scripts (run from the repo root):
+results/
