@@ -1,0 +1,3 @@
+# Text files are stored with LF line endings and checked out with LF on
+# every OS (editors on Windows handle LF); git detects binary files.
+* text=auto eol=lf
