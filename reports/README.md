@@ -9,7 +9,7 @@ results and what the library does as a result.
 |---|---|---|
 | [Discrete SAC](discrete_sac.md) | How should SAC act on Discrete / MultiDiscrete spaces with an action-input critic? | Relaxed (Gumbel-Softmax) actions with the exact entropy of the policy (B4) |
 | [Discrete DDPG](discrete_ddpg.md) | Relaxed or straight-through actions for DDPG/TD3? Which action in the actor loss? | Relaxed actions stored; `actor_action="mode"` (default) or `"sample"`; `logit_reg` |
-| [Dreamer discrete actions](dreamer_discrete_actions.md) | Straight-through, relaxed or REINFORCE actor gradients in imagination? Return normalization? | Inconclusive; relaxed is the library's default (as DDPG/TD3/SAC), straight-through and REINFORCE are options |
+| [Dreamer discrete actions](dreamer_discrete_actions.md) | Straight-through, relaxed or REINFORCE actor gradients in imagination? Return normalization? | Inconclusive; relaxed is the library's default (as DDPG/TD3/SAC), straight-through and REINFORCE are options; the library's port reproduces the notebook's results |
 | [Exploration noise](exploration_noise.md) | What std should DDPG/TD3's Gaussian noise have, and where is it added? | `NormalNoise(sigma=0.1)` of the half-range for DDPG, TD3, MADDPG, MATD3 |
 | [MBPO design](mbpo_design.md) | What does the model see, how do model rollouts end, which holdout metric? | Executed actions for the model, `termination_fn(..., t)`, MSE holdout |
 

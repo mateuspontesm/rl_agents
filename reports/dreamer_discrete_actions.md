@@ -68,7 +68,7 @@ Mean, std and number of seeds; `final` is the return at the end of training,
   entropy weight (3e-4), so the two settings go together.
 - Normalization costs about 5-20% more time (the percentile at every update).
 
-## Implementation notes (from the reference notebook, kept for the port)
+## Implementation notes (from the reference notebook, kept in the port)
 
 The study also fixed several details of the notebook implementation, which
 the library's Dreamer will keep:
@@ -88,6 +88,35 @@ the library's Dreamer will keep:
   so steps after a predicted terminal do not count.
 - **Images are stored as uint8** and preprocessed in the agent
   (`obs / 255 - 0.5`) for the encoder input and the decoder target.
+
+## The library's port against the notebook
+
+The library's `Dreamer` and `DreamerRunner` were run on the same setup as
+the table above (the same agent and runner settings, CartPole 5 seeds,
+Acrobot 3 seeds, no return normalization), to check that the port
+reproduces the notebook. Mean and std over seeds:
+
+| Env | Option | final (library) | final (notebook) | auc (library) | auc (notebook) | minutes (library) |
+|---|---|---|---|---|---|---|
+| Acrobot-v1 | reinforce | -81.1 ± 0.8 | -80.9 ± 3.7 | -92.9 ± 1.3 | -93.8 ± 1.3 | 57.4 |
+| | relaxed | -81.0 ± 3.0 | -77.9 ± 1.5 | -93.9 ± 1.8 | -92.2 ± 0.8 | 58.8 |
+| | st | -82.7 ± 3.8 | -81.6 ± 0.9 | -94.3 ± 1.1 | -93.3 ± 0.2 | 59.6 |
+| CartPole-v1 | reinforce | 297.9 ± 106.4 | 243.5 ± 102.1 | 249.8 ± 35.9 | 242.0 ± 32.8 | 28.6 |
+| | relaxed | 329.9 ± 92.2 | 334.0 ± 79.6 | 269.0 ± 37.1 | 259.8 ± 54.9 | 30.6 |
+| | st | 308.6 ± 72.9 | 360.8 ± 141.3 | 251.9 ± 48.1 | 279.6 ± 41.4 | 30.5 |
+
+- **The port reproduces the notebook.** Every difference is within seed
+  noise: the largest is 1.6 standard errors of the difference (Acrobot
+  relaxed's final return, -81.0 against -77.9), and about three of the
+  twelve comparisons at 1.5 standard errors is what chance alone gives. The
+  large CartPole gaps (about ±50) come with stds of 70 to 140 across seeds.
+- On Acrobot, relaxed and st end 1 to 3 points lower than in the notebook,
+  REINFORCE slightly higher; with 3 seeds this is not a difference.
+- **Run times match** the notebook's (about 30 minutes per CartPole run,
+  about 58 per Acrobot run).
+- The study's conclusion is unchanged: no estimator wins. Relaxed has the
+  best CartPole mean here (330 against 309 for st and 298 for REINFORCE),
+  within the same spread.
 
 ## In the library
 
